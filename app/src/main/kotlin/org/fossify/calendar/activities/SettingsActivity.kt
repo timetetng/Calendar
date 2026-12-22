@@ -46,6 +46,7 @@ import org.fossify.calendar.helpers.Formatter
 import org.fossify.calendar.helpers.HIGHLIGHT_WEEKENDS
 import org.fossify.calendar.helpers.HIGHLIGHT_WEEKENDS_COLOR
 import org.fossify.calendar.helpers.IcsExporter
+import org.fossify.calendar.helpers.SHOW_LUNAR
 import org.fossify.calendar.helpers.LAST_EVENT_REMINDER_MINUTES
 import org.fossify.calendar.helpers.LAST_EVENT_REMINDER_MINUTES_2
 import org.fossify.calendar.helpers.LAST_EVENT_REMINDER_MINUTES_3
@@ -193,6 +194,7 @@ class SettingsActivity : SimpleActivity() {
         setupDisplayDescription()
         setupReplaceDescription()
         setupWeekNumbers()
+        setupLunarCalendar()
         setupShowGrid()
         setupWeeklyStart()
         setupMidnightSpanEvents()
@@ -614,6 +616,14 @@ class SettingsActivity : SimpleActivity() {
         settingsWeekNumbersHolder.setOnClickListener {
             settingsWeekNumbers.toggle()
             config.showWeekNumbers = settingsWeekNumbers.isChecked
+        }
+    }
+
+    private fun setupLunarCalendar() = binding.apply {
+        settingsLunarCalendar.isChecked = config.showLunar
+        settingsLunarCalendarHolder.setOnClickListener {
+            settingsLunarCalendar.toggle()
+            config.showLunar = settingsLunarCalendar.isChecked
         }
     }
 
@@ -1125,6 +1135,7 @@ class SettingsActivity : SimpleActivity() {
                 put(WIDGET_BG_COLOR, config.widgetBgColor)
                 put(WIDGET_TEXT_COLOR, config.widgetTextColor)
                 put(WEEK_NUMBERS, config.showWeekNumbers)
+                put(SHOW_LUNAR, config.showLunar)
                 put(START_WEEKLY_AT, config.startWeeklyAt)
                 put(SHOW_MIDNIGHT_SPANNING_EVENTS_AT_TOP, config.showMidnightSpanningEventsAtTop)
                 put(ALLOW_CUSTOMIZE_DAY_COUNT, config.allowCustomizeDayCount)
@@ -1238,6 +1249,7 @@ class SettingsActivity : SimpleActivity() {
                 WIDGET_BG_COLOR -> config.widgetBgColor = value.toInt()
                 WIDGET_TEXT_COLOR -> config.widgetTextColor = value.toInt()
                 WEEK_NUMBERS -> config.showWeekNumbers = value.toBoolean()
+                SHOW_LUNAR -> config.showLunar = value.toBoolean()
                 START_WEEKLY_AT -> config.startWeeklyAt = value.toInt()
                 SHOW_MIDNIGHT_SPANNING_EVENTS_AT_TOP -> config.showMidnightSpanningEventsAtTop =
                     value.toBoolean()

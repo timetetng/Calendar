@@ -20,6 +20,10 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean(WEEK_NUMBERS, false)
         set(showWeekNumbers) = prefs.edit().putBoolean(WEEK_NUMBERS, showWeekNumbers).apply()
 
+    var showLunar: Boolean
+        get() = prefs.getBoolean(SHOW_LUNAR, true)
+        set(showLunar) = prefs.edit().putBoolean(SHOW_LUNAR, showLunar).apply()
+
     var startWeeklyAt: Int
         get() = prefs.getInt(START_WEEKLY_AT, 7)
         set(startWeeklyAt) = prefs.edit().putInt(START_WEEKLY_AT, startWeeklyAt).apply()

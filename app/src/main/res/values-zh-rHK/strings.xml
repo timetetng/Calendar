@@ -148,6 +148,7 @@
     <string name="midnight_spanning">在頂端上顯示跨越午夜的活動</string>
     <string name="allow_customizing_day_count">允許自訂日數</string>
     <string name="week_numbers">顯示第幾週</string>
+    <string name="show_lunar_calendar">顯示農曆</string>
     <string name="vibrate">提醒通知時震動</string>
     <string name="reminder_sound">提醒音效</string>
     <string name="no_ringtone_picker">未能找到設定鈴聲的應用程式</string>

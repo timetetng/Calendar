@@ -11,6 +11,7 @@ import org.fossify.calendar.R
 import org.fossify.calendar.extensions.*
 import org.fossify.calendar.helpers.COLUMN_COUNT
 import org.fossify.calendar.helpers.Formatter
+import org.fossify.calendar.helpers.LunarHelper
 import org.fossify.calendar.helpers.ROW_COUNT
 import org.fossify.calendar.models.DayMonthly
 import org.fossify.calendar.models.Event
@@ -34,6 +35,7 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
     }
 
     private var textPaint: Paint
+    private var lunarTextPaint: Paint
     private var eventTitlePaint: TextPaint
     private var gridPaint: Paint
     private var circleStrokePaint: Paint
@@ -52,6 +54,7 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
     private var maxEventsPerDay = 0
     private var horizontalOffset = 0
     private var showWeekNumbers = false
+    private var showLunar = false
     private var dimPastEvents = true
     private var dimCompletedTasks = true
     private var highlightWeekends = false
@@ -115,6 +118,13 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
             typeface = FontHelper.getTypeface(context)
         }
 
+        lunarTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = smallerTextSize * 0.85f
+            textAlign = Paint.Align.CENTER
+            typeface = FontHelper.getTypeface(context)
+        }
+        showLunar = config.showLunar
+
         initWeekDayLetters()
         setupCurrentDayOfWeekIndex()
     }
@@ -123,6 +133,7 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
         this.isMonthDayView = isMonthDayView
         days = newDays
         showWeekNumbers = config.showWeekNumbers
+        showLunar = config.showLunar
         horizontalOffset = context.getWeekNumberWidth()
         initWeekDayLetters()
         setupCurrentDayOfWeekIndex()
@@ -266,7 +277,16 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
                     }
 
                     canvas.drawText(dayNumber, xPosCenter, textY, textPaint)
-                    dayVerticalOffsets.put(day.indexOnMonthView, (verticalOffset + textPaint.textSize * 2).toInt())
+                    var dayOffset = textPaint.textSize * 2
+                    if (showLunar) {
+                        val lunarLabel = LunarHelper.getLabel(day.code)
+                        if (lunarLabel != null) {
+                            val curLunarPaint = getLunarTextPaint(day, lunarLabel.type)
+                            canvas.drawText(lunarLabel.text, xPosCenter, textY + curLunarPaint.textSize * 1.35f, curLunarPaint)
+                            dayOffset += curLunarPaint.textSize * 1.45f
+                        }
+                    }
+                    dayVerticalOffsets.put(day.indexOnMonthView, (verticalOffset + dayOffset).toInt())
                 }
                 curId++
             }
@@ -402,6 +422,26 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
         }
 
         return getColoredPaint(paintColor)
+    }
+
+    private fun getLunarTextPaint(day: DayMonthly, type: LunarHelper.LabelType): Paint {
+        val paint = Paint(lunarTextPaint)
+        var paintColor = when (type) {
+            LunarHelper.LabelType.HOLIDAY -> 0xFFE53935.toInt()
+            LunarHelper.LabelType.JIEQI -> 0xFF00897B.toInt()
+            else -> textColor
+        }
+
+        if (!isPrintVersion && day.isToday) {
+            paintColor = primaryColor.getContrastColor()
+        }
+
+        if (!day.isThisMonth) {
+            paintColor = paintColor.adjustAlpha(MEDIUM_ALPHA)
+        }
+
+        paint.color = paintColor
+        return paint
     }
 
     private fun getColoredPaint(color: Int): Paint {

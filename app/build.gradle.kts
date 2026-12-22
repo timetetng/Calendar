@@ -142,6 +142,7 @@ detekt {
 
 dependencies {
     implementation(libs.fossify.commons)
+    implementation("cn.6tail:lunar:1.7.9")
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.swiperefreshlayout)
     implementation(libs.androidx.print)

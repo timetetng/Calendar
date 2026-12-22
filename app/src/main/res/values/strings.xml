@@ -188,6 +188,7 @@
     <string name="midnight_spanning">Show events spanning across midnight at the top bar</string>
     <string name="allow_customizing_day_count">Allow customizing day count</string>
     <string name="week_numbers">Show week numbers</string>
+    <string name="show_lunar_calendar">Show lunar calendar</string>
     <string name="vibrate">Vibrate on reminder notification</string>
     <string name="reminder_sound">Reminder sound</string>
     <string name="no_ringtone_picker">No app capable of setting ringtone found</string>
