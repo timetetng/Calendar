@@ -209,7 +209,9 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
                     dayVerticalOffsets.put(day.indexOnMonthView, dayVerticalOffsets[day.indexOnMonthView] + weekDaysLetterHeight)
                     val verticalOffset = dayVerticalOffsets[day.indexOnMonthView]
                     val xPos = x * dayWidth + horizontalOffset
-                    val yPos = y * dayHeight + verticalOffset
+                    val dateBlockHeight = textPaint.textSize + (if (showLunar) lunarTextPaint.textSize * 1.85f else 0f)
+                    val dateOffset = if (day.dayEvents.isEmpty()) max(0f, (dayHeight - dateBlockHeight) / 2f) else 0f
+                    val yPos = y * dayHeight + verticalOffset + dateOffset
                     val textY = yPos + textPaint.textSize
                     val xPosCenter = xPos + dayWidth / 2
 
@@ -218,7 +220,7 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
                         canvas.drawCircle(
                             xPosCenter,
                             textY - dayTextRect.height() / 2,
-                            textPaint.textSize * 0.8f,
+                            textPaint.textSize * 0.7f,
                             circleStrokePaint
                         )
                         if (day.isToday) {
@@ -282,11 +284,11 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
                         val lunarLabel = LunarHelper.getLabel(day.code)
                         if (lunarLabel != null) {
                             val curLunarPaint = getLunarTextPaint(day, lunarLabel.type)
-                            canvas.drawText(lunarLabel.text, xPosCenter, textY + curLunarPaint.textSize * 1.45f, curLunarPaint)
-                            dayOffset += curLunarPaint.textSize * 1.25f
+                            canvas.drawText(lunarLabel.text, xPosCenter, textY + curLunarPaint.textSize * 1.85f, curLunarPaint)
+                            dayOffset += curLunarPaint.textSize * 1.85f
                         }
                     }
-                    dayVerticalOffsets.put(day.indexOnMonthView, (verticalOffset + dayOffset).toInt())
+                    dayVerticalOffsets.put(day.indexOnMonthView, (verticalOffset + dateOffset + dayOffset).toInt())
                 }
                 curId++
             }
