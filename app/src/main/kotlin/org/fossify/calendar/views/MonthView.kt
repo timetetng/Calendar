@@ -119,7 +119,7 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
         }
 
         lunarTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            textSize = smallerTextSize * 0.85f
+            textSize = smallerTextSize.toFloat()
             textAlign = Paint.Align.CENTER
             typeface = FontHelper.getTypeface(context)
         }
@@ -282,8 +282,8 @@ class MonthView(context: Context, attrs: AttributeSet, defStyle: Int) : View(con
                         val lunarLabel = LunarHelper.getLabel(day.code)
                         if (lunarLabel != null) {
                             val curLunarPaint = getLunarTextPaint(day, lunarLabel.type)
-                            canvas.drawText(lunarLabel.text, xPosCenter, textY + curLunarPaint.textSize * 1.35f, curLunarPaint)
-                            dayOffset += curLunarPaint.textSize * 1.45f
+                            canvas.drawText(lunarLabel.text, xPosCenter, textY + curLunarPaint.textSize * 1.45f, curLunarPaint)
+                            dayOffset += curLunarPaint.textSize * 1.25f
                         }
                     }
                     dayVerticalOffsets.put(day.indexOnMonthView, (verticalOffset + dayOffset).toInt())
